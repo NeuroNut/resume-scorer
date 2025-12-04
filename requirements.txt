@@ -1,0 +1,8 @@
+flask
+pandas
+sentence-transformers
+scikit-learn
+numpy
+pypdf
+python-docx
+werkzeug

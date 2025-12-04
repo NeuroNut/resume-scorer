@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranking Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h2>Ranking Results</h2>
+            <p>Target Job: <strong>{{ job_title }}</strong></p>
+            <a href="/" class="back-link">← Back to Home</a>
+        </header>
+
+        <div class="results-list">
+            {% for res in results %}
+            <div class="result-card">
+                <div class="rank-badge">#{{ res.rank }}</div>
+                <div class="result-info">
+                    <h3>{{ res.id }}</h3>
+                    <div class="score-bar-bg">
+                        <div class="score-bar-fill" style="width: {{ res.score * 100 }}%;"></div>
+                    </div>
+                    <p class="score-text">Match Score: {{ (res.score * 100) | round(2) }}%</p>
+                    
+                    <details>
+                        <summary>View Extracted Details</summary>
+                        <div class="details-content">
+                            {% for key, value in res.raw_data.items() %}
+                                {% if value and value != 'N/A' and value != '[]' %}
+                                    <p><strong>{{ key }}:</strong> {{ value }}</p>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </details>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
